@@ -32,6 +32,13 @@ at commit `bfbf26a6939a3c3c387a34bd2461f1bb5d0b8eec` (standalone mode).
 - CI with disposable Postgres/Vault integration enforcement and a
   version-controlled pre-push hook (`npm run hooks:install`).
 
+### Fixed (relative to the skeleton source commit)
+
+- Legacy `APP_NAME` config migration: copy `NULL` legacy `updated_at`
+  values as `NOW()` instead of violating the namespaced config table's
+  `NOT NULL` constraint (surfaced by the live Postgres integration
+  test in CI).
+
 ### Preserved from the skeleton
 
 - Multi-user/tenant identity, Vault secret persistence, Postgres
